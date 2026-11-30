@@ -49,7 +49,7 @@ export function LegalShell({
           </a>
           <LegalLinks />
         </div>
-        <p className="t-caps mt-6 tracking-[.14em] text-white/30">© 2026 BYCE Technologies LLP</p>
+        <p className="t-caps mt-6 font-normal tracking-[.14em] text-white/30">© 2026 BYCE Technologies LLP</p>
       </footer>
     </main>
   );
@@ -62,7 +62,7 @@ function LegalLinks() {
         <a
           key={href}
           href={href}
-          className="t-caps tracking-[.14em] text-white/45 transition-colors hover:text-[#b8ee3e]"
+          className="t-caps font-normal tracking-[.14em] text-white/45 transition-colors hover:text-[#b8ee3e]"
         >
           {label}
         </a>

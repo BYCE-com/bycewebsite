@@ -29,6 +29,13 @@ const storyChapters = [
 const roomTitle = ["THE", "GYMS"] as const;
 /** "THE" in the wide face, "GYMS" in the tall one. Module-level so the memoised heading keeps it. */
 const roomLineClasses = ["t-wide", ""] as const;
+const menuItems = [
+  { label: "HOW IT WORKS", href: "#how" },
+  { label: "GYMS", href: "#space" },
+  { label: "MEMBERSHIP", href: "#join" },
+  { label: "PARTNERS", href: "mailto:info@byce.in?subject=List%20your%20gym%20on%20BYCE" },
+  { label: "GET THE PASS", href: "mailto:info@byce.in?subject=Get%20the%20BYCE%20pass" },
+] as const;
 /**
  * Over the glass carousel. The two faces alternate word by word (flat, slanted, flat …)
  * rather than splitting the heading in two, so every line mixes them.
@@ -100,20 +107,20 @@ const orbitPhotos = [
   ["1549476464-37392f717541", "Man holding a bumper plate"],
   ["1592588253414-887759037c2a", "Woman holding a barbell"],
 ].map(([id, alt]) => ({ alt, src: `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&h=700&q=70` }));
-// The cards-rotate slider walks through one session, block by block; 16:9 crops.
+// The cards-rotate slider shows twelve training formats found across the partner network; 16:9 crops.
 const sequenceCards = [
-  ["1771586791190-97ed536c54af", "Arrive & Prime"],
-  ["1738524108491-9a0db4067897", "Mobility Flow"],
-  ["1571019614242-c5c5dee9f50b", "Activation"],
-  ["1517836357463-d25dfeac3438", "Main Lift"],
-  ["1605296867304-46d5465a13f1", "Back-off Sets"],
-  ["1581009146145-b5ef050c2e1e", "Accessory Work"],
-  ["1599058917212-d750089bc07e", "Engine Block"],
-  ["1578763363228-6e8428de69b2", "Intervals"],
-  ["1541534741688-6078c6bfb5c5", "Grip & Carries"],
-  ["1517963879433-6ad2b056d712", "Rack It"],
-  ["1761839257789-20147513121a", "Breathe Down"],
-  ["1758875569414-120ebc62ada3", "Log the Session"],
+  ["1771586791190-97ed536c54af", "Cardio"],
+  ["1738524108491-9a0db4067897", "Core"],
+  ["1571019614242-c5c5dee9f50b", "Functional"],
+  ["1517836357463-d25dfeac3438", "Strength"],
+  ["1605296867304-46d5465a13f1", "Powerlifting"],
+  ["1581009146145-b5ef050c2e1e", "Hypertrophy"],
+  ["1599058917212-d750089bc07e", "Conditioning"],
+  ["1578763363228-6e8428de69b2", "Endurance"],
+  ["1541534741688-6078c6bfb5c5", "Weightlifting"],
+  ["1519505907962-0a6cb0167c73", "Boxing"],
+  ["1761839257789-20147513121a", "Mobility"],
+  ["1588286840104-8957b019727f", "Yoga"],
 ].map(([id, text]) => ({ text, src: `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&h=675&q=70` }));
 const workVideo = "https://assets.mixkit.co/videos/23056/23056-720.mp4";
 // Placeholder photography from Unsplash — swap for real BYCE shots when available.
@@ -284,12 +291,16 @@ export default function Home() {
   return <MotionConfig reducedMotion="user"><main className="site-shell bg-[#101112] text-[#f3f0e8] selection:bg-[#b8ee3e] selection:text-black">
     <div ref={spotRef} className="spotlight" aria-hidden="true" />
     {/* Logo centred, menu on the right; the empty first column keeps the logo truly centred. */}
-    <header className="fixed inset-x-0 top-0 z-40 grid grid-cols-[1fr_auto_1fr] items-center px-5 py-5 mix-blend-difference md:px-10">
+    <header className={`fixed inset-x-0 top-0 z-40 grid grid-cols-[1fr_auto_1fr] items-center px-5 py-5 md:px-10 ${menu ? "mix-blend-normal" : "mix-blend-difference"}`}>
       <span aria-hidden="true" />
-      <a href="#top" className="t-display flex items-center gap-2 text-[1.35rem]">BYCE<span className="h-2 w-2 rounded-full bg-[#b8ee3e]" /></a>
-      <button onClick={() => setMenu(!menu)} aria-label="Open navigation" className="grid h-11 w-11 justify-self-end place-items-center rounded-full border border-white/30 bg-black/20 backdrop-blur"><Menu className={menu ? "hidden" : "block"} size={18}/><X className={menu ? "block" : "hidden"} size={18}/></button>
+      <a href="#top" onClick={() => setMenu(false)} className="t-display flex items-center gap-2 text-[1.35rem]">BYCE<span className="h-2 w-2 rounded-full bg-[#b8ee3e]" /></a>
+      <button onClick={() => setMenu(!menu)} aria-label={menu ? "Close navigation" : "Open navigation"} className="grid h-11 w-11 justify-self-end place-items-center rounded-full border border-white/30 bg-black/20 backdrop-blur"><Menu className={menu ? "hidden" : "block"} size={18}/><X className={menu ? "block" : "hidden"} size={18}/></button>
     </header>
-    {menu && <nav className="fixed inset-0 z-30 grid place-items-center bg-[#b8ee3e] text-[#101112]"><div className="text-center">{["THE CLUB", "THE METHOD", "SCHEDULE", "VISIT BYCE"].map((x,i)=><a onClick={()=>setMenu(false)} href={i===3?"#join":"#method"} className="t-display block text-[7.5vw] leading-[.95] transition-[font-weight] duration-300 hover:font-light md:text-[5.6vw]" key={x}>{x}</a>)}</div></nav>}
+    {menu && <nav aria-label="Main" className="fixed inset-0 z-30 isolate overflow-hidden bg-[#080909] text-[#f3f0e8]">
+      <div className="pointer-events-none absolute inset-0 -z-10"><HaloDrift /><div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,9,9,.55),rgba(8,9,9,.15)_60%,transparent)]" /></div>
+      <div className="grid h-full place-items-center"><div className="text-center">{menuItems.map(({label, href})=><a onClick={()=>setMenu(false)} href={href} className="t-display block text-[7.5vw] leading-[.95] transition-[font-weight,color] duration-300 hover:font-light hover:text-[#b8ee3e] md:text-[5.6vw]" key={label}>{label}</a>)}</div></div>
+      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between px-5 py-6 text-[10px] tracking-[.14em] text-white/40 md:px-10"><span>KERALA, INDIA</span><a href="mailto:info@byce.in" onClick={()=>setMenu(false)} className="transition-colors hover:text-[#b8ee3e]">INFO@BYCE.IN</a></div>
+    </nav>}
 
     <section ref={heroRef} id="top" className="relative isolate flex min-h-screen overflow-hidden px-5 pb-8 pt-28 md:px-10">
       <motion.video
@@ -323,14 +334,14 @@ export default function Home() {
 
     <section ref={workRef} className="relative min-h-[70vh] overflow-hidden px-5 py-24 md:px-10"><motion.div className="absolute overflow-hidden bg-[#101112]" style={reduce ? { inset: 0 } : { top: panelInset, bottom: panelInset, left: panelInset, right: panelInset, borderRadius: panelRadius }}><motion.video ref={workVideoRef} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" style={reduce ? undefined : { scale: workImageScale }}><source src={workVideo} type="video/mp4" /></motion.video><div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,11,10,.82)_0%,rgba(10,11,10,.55)_45%,rgba(10,11,10,.35)_100%),linear-gradient(0deg,rgba(10,11,10,.7),transparent_60%)]" /></motion.div><div className="relative z-10 grid gap-12 text-[#f3f0e8] md:grid-cols-12"><div className="md:col-span-8 md:col-start-5"><p data-own-motion="" className="t-display text-[13vw] md:text-[8vw]"><motion.span className="block t-flat" style={reduce ? undefined : { x: lineLeft }}>THE</motion.span><motion.span className="block" style={reduce ? undefined : { x: lineRight }}>WORK</motion.span><motion.span className="block t-flat text-[#b8ee3e]" style={reduce ? undefined : { x: lineLeft }}>SHOWS</motion.span></p><div className="mt-12"><button className="grid h-14 w-14 place-items-center rounded-full bg-[#b8ee3e] text-[#101112] transition-transform hover:scale-110" aria-label="Play BYCE film"><Play size={17} fill="currentColor"/></button></div></div></div></section>
 
-    <section aria-label="Every session at BYCE" className="bg-[#0b0c0d]">
+    <section aria-label="Training across the BYCE network" className="bg-[#0b0c0d]">
       <HeroParallax
         items={parallaxItems}
         header={
           <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 1, ease: settle }}>
             
             <h2 className="t-display mt-6 text-[9.5vw] text-[#f3f0e8] md:text-[7vw]"><span className="t-flat">THE</span> CLUB,<span className="block text-[#b8ee3e]">IN <span className="t-flat">MOTION</span></span></h2>
-            <p className="mt-8 max-w-xl text-base leading-relaxed text-white/60 md:text-lg">A statewide club with no single address. Scroll through.</p>
+            <p className="mt-8 max-w-xl text-base leading-relaxed text-white/60 md:text-lg">A statewide club with no single address.</p>
           </motion.div>
         }
       />
@@ -367,8 +378,8 @@ export default function Home() {
       </ContainerScroll>
     </section>
 
-    <section aria-label="One session, twelve moves" className="bg-[#101112]">
-      <div className="px-5 pb-4 pt-24 md:px-10 md:pt-32"><div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"><h2 className="t-display text-[6.5vw] md:text-[5vw]"><span className="t-flat">ONE</span> SESSION,<span className="block text-[#b8ee3e]">TWELVE <span className="t-flat">MOVES</span></span></h2><p className="max-w-xs text-sm leading-relaxed text-white/60">Keep scrolling. Every card is one block of a BYCE session, from the first step in to the last line in the log.</p></div></div>
+    <section aria-label="Twelve ways to train" className="bg-[#101112]">
+      <div className="px-5 pb-4 pt-24 md:px-10 md:pt-32"><div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"><h2 className="t-display text-[6.5vw] md:text-[5vw]"><span className="t-flat">TWELVE</span> WAYS<span className="block text-[#b8ee3e]">TO <span className="t-flat">TRAIN</span></span></h2><p className="max-w-xs text-sm leading-relaxed text-white/60">A different format for any mood. Each card is a partner gym or studio.</p></div></div>
       <CardsRotateSlider images={sequenceCards} background="#101112" textColor="#f3f0e8" rotationAmount={1.1} verticalDrift={1.2} perspective={1000} />
     </section>
 
@@ -414,13 +425,13 @@ export default function Home() {
           </div>
         </div>
         <div className="mt-14 flex flex-col gap-4 border-t border-white/15 pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="t-caps tracking-[.14em] text-white/30">© 2026 BYCE Technologies LLP</p>
+          <p className="t-caps font-normal tracking-[.14em] text-white/30">© 2026 BYCE Technologies LLP</p>
           <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
-            <a href="/terms" className="t-caps tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">TERMS &amp; CONDITIONS</a>
-            <a href="/privacy" className="t-caps tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">PRIVACY POLICY</a>
-            <a href="/terms#refunds" className="t-caps tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">REFUNDS</a>
-            <a href="/terms#fair-use" className="t-caps tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">FAIR USE</a>
-            <a href="/contact" className="t-caps tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">CONTACT</a>
+            <a href="/terms" className="t-caps font-normal tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">TERMS &amp; CONDITIONS</a>
+            <a href="/privacy" className="t-caps font-normal tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">PRIVACY POLICY</a>
+            <a href="/terms#refunds" className="t-caps font-normal tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">REFUNDS</a>
+            <a href="/terms#fair-use" className="t-caps font-normal tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">FAIR USE</a>
+            <a href="/contact" className="t-caps font-normal tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">CONTACT</a>
           </nav>
         </div>
       </footer>
