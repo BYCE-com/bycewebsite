@@ -17,17 +17,17 @@ import { GlassExitCarousel } from "../components/glass-exit-carousel";
 
 const methodPhoto = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=600&h=800&q=72`;
 const methodItems: MethodItem[] = [
-  { title: "STRENGTH", body: "Build force you can use.", image: methodPhoto("1793393443234-fcd6369b3894"), alt: "Lifter in a singlet and knee sleeves pulling a heavy barbell" },
-  { title: "CONDITIONING", body: "Make your engine last.", image: methodPhoto("1669322779651-5ca89652492e"), alt: "Athlete working heavy battle ropes in a gym" },
-  { title: "RECOVERY", body: "Restore. Repeat. Evolve.", image: methodPhoto("1782297383356-fcffe56db9e8"), alt: "Runner lacing up on a track while a teammate stretches" },
+  { title: "STRENGTH", body: "Racks, platforms and free weights near you.", image: methodPhoto("1793393443234-fcd6369b3894"), alt: "Lifter in a singlet and knee sleeves pulling a heavy barbell" },
+  { title: "CONDITIONING", body: "HIIT, combat and cardio studios. No separate sign-ups.", image: methodPhoto("1669322779651-5ca89652492e"), alt: "Athlete working heavy battle ropes in a gym" },
+  { title: "RECOVERY", body: "Yoga, mobility and cooldowns to keep you moving.", image: methodPhoto("1782297383356-fcffe56db9e8"), alt: "Runner lacing up on a track while a teammate stretches" },
 ];
 const storyChapters = [
-  ["PRIME", "Arrive with a plan. Leave with proof."],
-  ["LOAD", "The work gets heavy. Your standards do not."],
-  ["RESET", "Recover with as much intention as you train."],
+  ["PICK", "Choose monthly, quarterly or annual. Activate in minutes."],
+  ["BOOK", "Find a gym near home, work or your next trip."],
+  ["TRAIN", "Scan the QR at reception. Walk in. Get to work."],
 ];
-const roomTitle = ["THE", "ROOM"] as const;
-/** "THE" in the wide face, "ROOM" in the tall one. Module-level so the memoised heading keeps it. */
+const roomTitle = ["THE", "GYMS"] as const;
+/** "THE" in the wide face, "GYMS" in the tall one. Module-level so the memoised heading keeps it. */
 const roomLineClasses = ["t-wide", ""] as const;
 /**
  * Over the glass carousel. The two faces alternate word by word (flat, slanted, flat …)
@@ -42,9 +42,9 @@ const clubWords = [
   { text: "WE", newLine: true },
   { text: "BUILD", className: "t-flat" },
   { text: "THE" },
-  { text: "CAPACITY", className: "t-flat text-[#b8ee3e]" },
+  { text: "ACCESS", className: "t-flat text-[#b8ee3e]" },
 ] as const;
-/** Light palette per ritual chapter: PRIME, LOAD, RESET. */
+/** Light palette per how-it-works chapter: PICK, BOOK, TRAIN. */
 const chapterHalos = ["lime", "indigo", "stone"] as const;
 // Every photo on the page is a different Unsplash image; none is reused between sections.
 // Eighteen portrait (292:372) crops for the glass conveyor, one per card on its path, people
@@ -119,10 +119,10 @@ const workVideo = "https://assets.mixkit.co/videos/23056/23056-720.mp4";
 // Placeholder photography from Unsplash — swap for real BYCE shots when available.
 const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=720&h=900&q=70`;
 const spaces: FanGalleryItem[] = [
-  { src: unsplash("1762744827085-7c1a2573ecdb"), alt: "Man gripping a pull-up bar", title: "THE RIG", detail: "Pull-ups, rings and long hangs. Grip strength is earned here, one rep at a time." },
+  { src: unsplash("1762744827085-7c1a2573ecdb"), alt: "Man gripping a pull-up bar", title: "THE RIG", detail: "Pull-ups, rings and long hangs. Grip strength is earned one rep at a time." },
   { src: unsplash("1791002630482-6a066253659c"), alt: "Stacks of dumbbells on gym shelves", title: "IRON ROW", detail: "Every dumbbell racked in order. Pick your weight and get to work." },
   { src: unsplash("1590487988274-946a8635e5d6"), alt: "Row of squat racks", title: "THE CAGE", detail: "Racks with safeties set, so heavy days stay honest and stay safe." },
-  { src: unsplash("1772450014622-1c209d012c2e"), alt: "Woman lifting a heavy barbell", title: "PLATFORM", detail: "Rubber floors and bumper plates. The heaviest lifts in the club happen here." },
+  { src: unsplash("1772450014622-1c209d012c2e"), alt: "Woman lifting a heavy barbell", title: "PLATFORM", detail: "Rubber floors and bumper plates. Where the heaviest lifts happen." },
   { src: unsplash("1636645370272-59e7a8911844"), alt: "Athlete gripping battle ropes", title: "ENGINE ROOM", detail: "Ropes, sleds and bikes for conditioning that is short, hard and measured." },
   { src: unsplash("1680759170087-3c4659fa9244"), alt: "Lifter squatting in a rack", title: "SQUAT BAY", detail: "Depth, bracing and tempo, coached one working set at a time." },
   { src: unsplash("1605490855119-94921710a47f"), alt: "Lifter carrying a dumbbell in a dark gym", title: "LAST REP", detail: "The late hours are quieter. The standard stays exactly the same." },
@@ -309,15 +309,15 @@ export default function Home() {
 
     {/* Full-screen glass conveyor; the cards run top-left to bottom-right, so the headline sits in the clear lower-left corner. */}
     <section className="relative isolate h-[100svh] min-h-[620px] overflow-hidden">
-      <GlassExitCarousel photos={cardPhotos} label="Photos from the BYCE training floor" className="absolute inset-0" />
+      <GlassExitCarousel photos={cardPhotos} label="Photos from gyms on the BYCE network" className="absolute inset-0" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_0%_100%,rgba(16,17,18,.85),rgba(16,17,18,.4)_35%,transparent_60%)]" />
       <div className="pointer-events-none absolute bottom-10 left-5 z-10 max-w-[88vw] md:bottom-14 md:left-10 md:max-w-[min(72rem,66vw)]"><ScrollWords segments={clubWords} offset={["start end", "end end"]} className="t-display text-[7vw] md:text-[3.9vw]" /></div>
     </section>
 
     <section id="method" className="border-y border-white/15 px-5 md:px-10"><div className="h-10" aria-hidden="true" /><MethodReveal items={methodItems} /></section>
 
-    <section ref={filmRef} className="chapter-film py-20 md:py-28">
-      <div className="chapter-film__heading px-5 md:px-10"><h2 className="t-tall"><span className="t-wide block t-flat">THE</span>RITUAL</h2></div>
+    <section ref={filmRef} id="how" className="chapter-film py-20 md:py-28">
+      <div className="chapter-film__heading px-5 md:px-10"><h2 className="t-tall"><span className="t-wide block t-flat">HOW</span>IT WORKS</h2></div>
       <div ref={railRef} className="chapter-rail">{storyChapters.map(([title, description], index) => <article className={`chapter-card chapter-card--${index + 1}`} key={title}><div className="chapter-card__halo" aria-hidden="true"><HaloDrift palette={chapterHalos[index]} motion="aurora" offset={index * 6} exposure={0.72} /></div><div className="chapter-card__body"><p>{description}</p><h3>{title}</h3><button aria-label={`Explore ${title}`}><ArrowUpRight size={22}/></button></div></article>)}</div>
     </section>
 
@@ -330,14 +330,14 @@ export default function Home() {
           <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 1, ease: settle }}>
             
             <h2 className="t-display mt-6 text-[9.5vw] text-[#f3f0e8] md:text-[7vw]"><span className="t-flat">THE</span> CLUB,<span className="block text-[#b8ee3e]">IN <span className="t-flat">MOTION</span></span></h2>
-            <p className="mt-8 max-w-xl text-base leading-relaxed text-white/60 md:text-lg">Strength, engine and recovery, coached to the same standard every session. Scroll through the floor.</p>
+            <p className="mt-8 max-w-xl text-base leading-relaxed text-white/60 md:text-lg">A statewide club with no single address. Scroll through.</p>
           </motion.div>
         }
       />
     </section>
 
     <section id="space" className="fan-section overflow-clip px-5 py-24 md:px-10 md:py-32">
-      <div className="grid gap-10 md:grid-cols-12"><div className="flex flex-col gap-8 md:col-span-8 md:col-start-5 lg:flex-row lg:items-end lg:justify-between"><RefractedText lines={roomTitle} lineClassNames={roomLineClasses} className="text-[26vw] leading-[.86] md:text-[length:clamp(7rem,13vw,14rem)]" /><p className="max-w-xs text-sm leading-relaxed text-white/60 md:text-base">Seven corners of one floor. No mirrors to perform for, no machines you’ll never touch. Raise a frame to look closer.</p></div></div>
+      <div className="grid gap-10 md:grid-cols-12"><div className="flex flex-col gap-8 md:col-span-8 md:col-start-5 lg:flex-row lg:items-end lg:justify-between"><RefractedText lines={roomTitle} lineClassNames={roomLineClasses} className="text-[26vw] leading-[.86] md:text-[length:clamp(7rem,13vw,14rem)]" /><p className="max-w-xs text-sm leading-relaxed text-white/60 md:text-base">From iron rows to recovery rooms. No mirrors to perform for, no machines you’ll never touch. Raise a frame to look closer.</p></div></div>
       <div ref={fanRef} className={reduce ? "mt-16 md:mt-24" : "relative mt-10 h-[300vh]"}>
         <div className={reduce ? "" : "sticky top-0 -mx-5 flex h-[100svh] flex-col justify-center overflow-hidden px-5 md:-mx-10 md:px-10"}>
           <FanGallery items={spaces} scatter={reduce ? undefined : fanScatter} />
@@ -392,18 +392,19 @@ export default function Home() {
     <motion.div ref={joinRef} style={reduce ? undefined : { scale: joinScale, y: joinY }}><section id="join" className="relative isolate overflow-hidden bg-[#080909] text-[#f3f0e8]">
       {/* Drifting light behind the call to action, darkened toward the type. */}
       <div className="pointer-events-none absolute inset-0 -z-10"><HaloDrift /><div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,9,9,.55),rgba(8,9,9,.15)_60%,transparent)]" /></div>
-      <div className="grid gap-10 px-5 pb-16 pt-24 md:grid-cols-12 md:px-10 md:pb-28 md:pt-36"><div className="md:col-span-9 md:col-start-4"><h2 className="t-display text-[8.2vw] md:text-[6.2vw]"><span className="t-flat">YOUR</span> NEXT<br/>REP <span className="t-flat">STARTS</span><span className="block t-flat text-[#b8ee3e]">HERE</span></h2><a href="mailto:info@byce.in?subject=BYCE%20trial" className="t-caps mt-12 inline-flex items-center gap-4 rounded-full bg-[#b8ee3e] px-7 py-4 text-[12px] text-[#101112]">BOOK A FIRST SESSION <ArrowUpRight size={17}/></a></div></div>
+      <div className="grid gap-10 px-5 pb-16 pt-24 md:grid-cols-12 md:px-10 md:pb-28 md:pt-36"><div className="md:col-span-9 md:col-start-4"><h2 className="t-display text-[8.2vw] md:text-[6.2vw]"><span className="t-flat">YOUR</span> NEXT<br/>REP <span className="t-flat">STARTS</span><span className="block t-flat text-[#b8ee3e]">HERE</span></h2><div className="mt-12 flex flex-wrap items-center gap-4"><a href="mailto:info@byce.in?subject=Get%20the%20BYCE%20pass" className="t-caps inline-flex items-center gap-4 rounded-full bg-[#b8ee3e] px-7 py-4 text-[12px] text-[#101112]">GET THE BYCE PASS <ArrowUpRight size={17}/></a><a href="mailto:info@byce.in?subject=List%20your%20gym%20on%20BYCE" className="t-caps inline-flex items-center gap-4 rounded-full border border-white/25 px-7 py-4 text-[12px] text-[#f3f0e8]">LIST YOUR GYM <ArrowUpRight size={17}/></a></div></div></div>
       {/* Footer sits inside the panel so the light runs to the bottom edge of the page. */}
       <footer className="px-5 pb-12 pt-8 md:px-10 md:pb-16">
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-6">
             <a href="#top" className="t-display flex w-fit items-center gap-3 text-5xl md:text-6xl">BYCE<span className="h-3 w-3 rounded-full bg-[#b8ee3e]" /></a>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/55">A training club in Chennai. Strength, engine and recovery, coached to one standard.</p>
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/55">A growing network of partner gyms and studios. Wherever you are.</p>
           </div>
           <nav aria-label="Footer" className="flex flex-col text-[15px] text-white/70 md:col-span-3">
-            <a href="#top" className="w-fit py-1.5">The club</a>
-            <a href="#method" className="w-fit py-1.5">The method</a>
-            <a href="#space" className="w-fit py-1.5">The room</a>
+            <a href="#how" className="w-fit py-1.5">How it works</a>
+            <a href="#space" className="w-fit py-1.5">Gyms</a>
+            <a href="#join" className="w-fit py-1.5">Membership</a>
+            <a href="mailto:info@byce.in?subject=List%20your%20gym%20on%20BYCE" className="w-fit py-1.5">Partners</a>
           </nav>
           <div className="flex flex-col text-[15px] text-white/70 md:col-span-3">
             <a href="mailto:info@byce.in" className="w-fit py-1.5">info@byce.in</a>
@@ -411,6 +412,16 @@ export default function Home() {
             <span className="py-1.5">Instagram</span>
             <span className="py-1.5">WhatsApp</span>
           </div>
+        </div>
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/15 pt-6 md:flex-row md:items-center md:justify-between">
+          <p className="t-caps tracking-[.14em] text-white/30">© 2026 BYCE Technologies LLP</p>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
+            <a href="/terms" className="t-caps tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">TERMS &amp; CONDITIONS</a>
+            <a href="/privacy" className="t-caps tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">PRIVACY POLICY</a>
+            <a href="/terms#refunds" className="t-caps tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">REFUNDS</a>
+            <a href="/terms#fair-use" className="t-caps tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">FAIR USE</a>
+            <a href="/contact" className="t-caps tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">CONTACT</a>
+          </nav>
         </div>
       </footer>
     </section></motion.div>
