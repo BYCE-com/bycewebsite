@@ -294,7 +294,7 @@ function FanGalleryImpl({
       <ul
         ref={stageRef}
         className="fan-stage"
-        aria-label="Photos of the BYCE training floor"
+        aria-label="Types of gyms on BYCE"
         data-phase={phase}
         data-ready={ready}
         data-engaged={active !== null}
