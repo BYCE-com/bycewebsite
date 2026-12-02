@@ -11,16 +11,8 @@ export default function ContactPage() {
     <LegalShell
       index="SUPPORT"
       title="CONTACT"
-      summary="Questions about the pass, a booking or listing your gym? One inbox reaches the team."
     >
-      <a
-        href="mailto:info@byce.in"
-        className="t-display inline-block text-[6vw] text-white transition-opacity hover:opacity-70 md:text-[2.6vw]"
-      >
-        INFO@BYCE.IN
-      </a>
-
-      <div className="mt-10 grid gap-px bg-white/15 md:grid-cols-2">
+      <div className="grid gap-px bg-white/15 md:grid-cols-2">
         <div className="bg-[#101112] p-6">
           <p className="t-caps tracking-[.16em] text-white">MEMBERS</p>
           <p className="mt-4 text-[15px] leading-relaxed text-white/65">

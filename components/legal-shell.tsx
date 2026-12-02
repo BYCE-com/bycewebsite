@@ -15,7 +15,7 @@ export function LegalShell({
 }: {
   index: string;
   title: ReactNode;
-  summary: string;
+  summary?: string;
   updated?: string;
   children: ReactNode;
 }) {
@@ -33,7 +33,9 @@ export function LegalShell({
       <article className="px-5 pb-20 pt-14 md:px-10 md:pt-20">
         <p className="t-caps tracking-[.2em] text-white">[ {index} ]</p>
         <h1 className="t-display mt-5 max-w-6xl text-[6.5vw] leading-[.92] md:text-[2.8vw]">{title}</h1>
-        <p className="mt-8 max-w-xl text-sm leading-relaxed text-white/60 md:text-base">{summary}</p>
+        {summary ? (
+          <p className="mt-8 max-w-xl text-sm leading-relaxed text-white/60 md:text-base">{summary}</p>
+        ) : null}
         {updated ? (
           <p className="t-caps mt-8 tracking-[.14em] text-white/35">LAST UPDATED / {updated}</p>
         ) : null}
