@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ArrowLeft } from "lucide-react";
 
 const LEGAL_LINKS = [
   { label: "TERMS & CONDITIONS", href: "/terms" },
@@ -19,12 +20,16 @@ export function LegalShell({
 }) {
   return (
     <main className="site-shell min-h-screen bg-[#101112] text-[#f3f0e8] selection:bg-[#b8ee3e] selection:text-black">
-      <header className="flex items-center justify-between border-b border-white/15 px-5 py-5 md:px-10">
+      <header className="relative flex items-center justify-center px-5 py-5 md:px-10">
+        <a
+          href="/"
+          aria-label="Back to site"
+          className="absolute left-5 top-1/2 -translate-y-1/2 text-white/70 transition-colors hover:text-white md:left-10"
+        >
+          <ArrowLeft size={18} />
+        </a>
         <a href="/" className="t-display flex items-center gap-2 text-[1.35rem]">
           BYCE<span className="h-2 w-2 rounded-full bg-white" />
-        </a>
-        <a href="/" className="t-caps tracking-[.14em] text-white/55 transition-colors hover:text-white">
-          BACK TO SITE ↗
         </a>
       </header>
 
