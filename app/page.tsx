@@ -408,8 +408,7 @@ export default function Home() {
       <footer className="px-5 pb-12 pt-8 md:px-10 md:pb-16">
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-6">
-            <a href="#top" className="t-display flex w-fit items-center gap-3 text-5xl md:text-6xl">BYCE</a>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/55">A growing network of partner gyms and studios. Wherever you are.</p>
+            <p className="max-w-xs text-sm leading-relaxed text-white/55">A growing network of partner gyms and studios. Wherever you are.</p>
           </div>
           <nav aria-label="Footer" className="flex flex-col text-[15px] text-white/70 md:col-span-3">
             <a href="#how" className="w-fit py-1.5">How it works</a>

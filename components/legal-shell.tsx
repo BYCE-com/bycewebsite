@@ -43,10 +43,7 @@ export function LegalShell({
       </article>
 
       <footer className="border-t border-white/15 px-5 py-8 md:px-10">
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <a href="/" className="t-display flex w-fit items-center gap-2 text-2xl">
-            BYCE
-          </a>
+        <div className="flex flex-col gap-6 md:flex-row md:items-center">
           <LegalLinks />
         </div>
         <p className="t-caps mt-6 font-normal tracking-[.14em] text-white/30">© 2026 BYCE Technologies LLP</p>
