@@ -429,8 +429,6 @@ export default function Home() {
           <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
             <a href="/terms" className="t-caps font-normal tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">TERMS &amp; CONDITIONS</a>
             <a href="/privacy" className="t-caps font-normal tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">PRIVACY POLICY</a>
-            <a href="/terms#refunds" className="t-caps font-normal tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">REFUNDS</a>
-            <a href="/terms#fair-use" className="t-caps font-normal tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">FAIR USE</a>
             <a href="/contact" className="t-caps font-normal tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">CONTACT</a>
           </nav>
         </div>
