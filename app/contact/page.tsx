@@ -15,32 +15,32 @@ export default function ContactPage() {
     >
       <a
         href="mailto:info@byce.in"
-        className="t-display inline-block text-[6vw] text-[#b8ee3e] transition-opacity hover:opacity-70 md:text-[2.6vw]"
+        className="t-display inline-block text-[6vw] text-white transition-opacity hover:opacity-70 md:text-[2.6vw]"
       >
         INFO@BYCE.IN
       </a>
 
       <div className="mt-10 grid gap-px bg-white/15 md:grid-cols-2">
         <div className="bg-[#101112] p-6">
-          <p className="t-caps tracking-[.16em] text-[#b8ee3e]">MEMBERS</p>
+          <p className="t-caps tracking-[.16em] text-white">MEMBERS</p>
           <p className="mt-4 text-[15px] leading-relaxed text-white/65">
             Pass, booking, check-in or refund. Tell us the email on your account and the gym or date involved.
           </p>
           <a
             href="mailto:info@byce.in?subject=BYCE%20member%20support"
-            className="t-caps mt-8 inline-flex items-center gap-2 border-b border-[#b8ee3e] pb-1 text-[#b8ee3e]"
+            className="t-caps mt-8 inline-flex items-center gap-2 border-b border-white pb-1 text-white"
           >
             EMAIL SUPPORT ↗
           </a>
         </div>
         <div className="bg-[#101112] p-6">
-          <p className="t-caps tracking-[.16em] text-[#b8ee3e]">GYM PARTNERS</p>
+          <p className="t-caps tracking-[.16em] text-white">GYM PARTNERS</p>
           <p className="mt-4 text-[15px] leading-relaxed text-white/65">
             List your gym or studio on BYCE. Send the location, equipment and the best time to visit.
           </p>
           <a
             href="mailto:info@byce.in?subject=List%20your%20gym%20on%20BYCE"
-            className="t-caps mt-8 inline-flex items-center gap-2 border-b border-[#b8ee3e] pb-1 text-[#b8ee3e]"
+            className="t-caps mt-8 inline-flex items-center gap-2 border-b border-white pb-1 text-white"
           >
             PARTNER WITH US ↗
           </a>
@@ -62,12 +62,12 @@ export default function ContactPage() {
           To access, correct or delete your data, email{" "}
           <a
             href="mailto:info@byce.in?subject=Privacy%20request"
-            className="text-[#b8ee3e] underline underline-offset-4"
+            className="text-white underline underline-offset-4"
           >
             info@byce.in
           </a>{" "}
           with the subject “Privacy request”. See the{" "}
-          <a href="/privacy" className="text-[#b8ee3e] underline underline-offset-4">
+          <a href="/privacy" className="text-white underline underline-offset-4">
             Privacy Policy
           </a>{" "}
           for details.

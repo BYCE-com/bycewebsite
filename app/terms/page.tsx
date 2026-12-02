@@ -120,7 +120,7 @@ export default function TermsPage() {
 
       <LegalSection title="CONTACT">
         <p>
-          Questions about these terms: <a href="mailto:info@byce.in" className="text-[#b8ee3e] underline underline-offset-4">info@byce.in</a>.
+          Questions about these terms: <a href="mailto:info@byce.in" className="text-white underline underline-offset-4">info@byce.in</a>.
         </p>
         <address className="not-italic">
           BYCE Technologies LLP

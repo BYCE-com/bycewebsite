@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection title="WHAT WE COLLECT">
-        <ul className="list-disc space-y-2 pl-5 marker:text-[#b8ee3e]">
+        <ul className="list-disc space-y-2 pl-5 marker:text-white">
           <li>Account details: name, email address, phone number and profile photo if you add one.</li>
           <li>
             Membership and transaction details: plan, term and payment status. Payments are processed by third
@@ -44,7 +44,7 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection title="HOW WE USE IT">
-        <ul className="list-disc space-y-2 pl-5 marker:text-[#b8ee3e]">
+        <ul className="list-disc space-y-2 pl-5 marker:text-white">
           <li>Create and secure your account, and activate your pass.</li>
           <li>Process payments, cancellations and refunds.</li>
           <li>Manage bookings and check-ins, and validate entry with the partner.</li>
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection title="WHO WE SHARE IT WITH">
-        <ul className="list-disc space-y-2 pl-5 marker:text-[#b8ee3e]">
+        <ul className="list-disc space-y-2 pl-5 marker:text-white">
           <li>
             Partner gyms: the name, photo and check-in details needed to verify your entry and settle the visit.
           </li>
@@ -106,7 +106,7 @@ export default function PrivacyPage() {
           withdraw consent and nominate a person to exercise your rights.
         </p>
         <p>
-          Email <a href="mailto:info@byce.in?subject=Privacy%20request" className="text-[#b8ee3e] underline underline-offset-4">info@byce.in</a> with
+          Email <a href="mailto:info@byce.in?subject=Privacy%20request" className="text-white underline underline-offset-4">info@byce.in</a> with
           the subject “Privacy request”. We may verify your identity before acting. You can also complain to the Data
           Protection Board of India.
         </p>
@@ -123,7 +123,7 @@ export default function PrivacyPage() {
       <LegalSection title="CHANGES AND CONTACT">
         <p>
           We may update this policy. The latest date is shown above. For questions or grievances, contact the
-          Grievance Officer at <a href="mailto:info@byce.in?subject=Privacy%20grievance" className="text-[#b8ee3e] underline underline-offset-4">info@byce.in</a>.
+          Grievance Officer at <a href="mailto:info@byce.in?subject=Privacy%20grievance" className="text-white underline underline-offset-4">info@byce.in</a>.
         </p>
         <address className="not-italic">
           BYCE Technologies LLP
