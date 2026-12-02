@@ -23,9 +23,9 @@ export function LegalShell({
     <main className="site-shell min-h-screen bg-[#101112] text-[#f3f0e8] selection:bg-[#b8ee3e] selection:text-black">
       <header className="flex items-center justify-between border-b border-white/15 px-5 py-5 md:px-10">
         <a href="/" className="t-display flex items-center gap-2 text-[1.35rem]">
-          BYCE<span className="h-2 w-2 rounded-full bg-[#b8ee3e]" />
+          BYCE<span className="h-2 w-2 rounded-full bg-white" />
         </a>
-        <a href="/" className="t-caps tracking-[.14em] text-white/55 transition-colors hover:text-[#b8ee3e]">
+        <a href="/" className="t-caps tracking-[.14em] text-white/55 transition-colors hover:text-white">
           BACK TO SITE ↗
         </a>
       </header>
@@ -43,7 +43,7 @@ export function LegalShell({
       <footer className="border-t border-white/15 px-5 py-8 md:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <a href="/" className="t-display flex w-fit items-center gap-2 text-2xl">
-            BYCE<span className="h-2 w-2 rounded-full bg-[#b8ee3e]" />
+            BYCE<span className="h-2 w-2 rounded-full bg-white" />
           </a>
           <LegalLinks />
         </div>
@@ -60,7 +60,7 @@ function LegalLinks() {
         <a
           key={href}
           href={href}
-          className="t-caps font-normal tracking-[.14em] text-white/45 transition-colors hover:text-[#b8ee3e]"
+          className="t-caps font-normal tracking-[.14em] text-white/45 transition-colors hover:text-white"
         >
           {label}
         </a>
