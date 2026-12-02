@@ -45,7 +45,7 @@ export function LegalShell({
       <footer className="border-t border-white/15 px-5 py-8 md:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <a href="/" className="t-display flex w-fit items-center gap-2 text-2xl">
-            BYCE<span className="h-2 w-2 rounded-full bg-white" />
+            BYCE
           </a>
           <LegalLinks />
         </div>
