@@ -15,7 +15,7 @@ export default function ContactPage() {
     >
       <a
         href="mailto:info@byce.in"
-        className="t-display inline-block text-[10vw] text-[#b8ee3e] transition-opacity hover:opacity-70 md:text-[4.6vw]"
+        className="t-display inline-block text-[8.5vw] text-[#b8ee3e] transition-opacity hover:opacity-70 md:text-[3.6vw]"
       >
         INFO@BYCE.IN
       </a>

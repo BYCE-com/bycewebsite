@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-export const metadata: Metadata = { title: "BYCE — Train with intent", description: "A new kind of training club." };
+export const metadata: Metadata = { title: "BYCE — Gym access across Kerala", description: "A BYCE membership for gyms and studios across Kerala. Book a slot, scan the QR at reception, and train." };
 
 // Type: Anybody italic at its widest for heavy display text, like the charlesleclerc.com
 // wordmark (only the italic, width 100–150% and weight 300–900 ranges are loaded); Panchang
 // (Fontshare), wide and flat like the graphichunters.com HNTRS wordmark, for the other half
-// of each heading (extrabold) and THE BOARD (regular); tall condensed Anton as an occasional
+// of each heading (extrabold) and THE MAP (regular); tall condensed Anton as an occasional
 // contrast; General Sans (Fontshare) for
 // text and UI. All free for commercial use. Linked from <head> with early connections so
 // they start downloading straight away. Panchang has its own link: Fontshare drops it from

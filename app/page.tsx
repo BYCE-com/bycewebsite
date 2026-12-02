@@ -17,9 +17,9 @@ import { GlassExitCarousel } from "../components/glass-exit-carousel";
 
 const methodPhoto = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=600&h=800&q=72`;
 const methodItems: MethodItem[] = [
-  { title: "STRENGTH", body: "Racks, platforms and free weights near you.", image: methodPhoto("1793393443234-fcd6369b3894"), alt: "Lifter in a singlet and knee sleeves pulling a heavy barbell" },
-  { title: "CONDITIONING", body: "HIIT, combat and cardio studios. No separate sign-ups.", image: methodPhoto("1669322779651-5ca89652492e"), alt: "Athlete working heavy battle ropes in a gym" },
-  { title: "RECOVERY", body: "Yoga, mobility and cooldowns to keep you moving.", image: methodPhoto("1782297383356-fcffe56db9e8"), alt: "Runner lacing up on a track while a teammate stretches" },
+  { title: "STRENGTH", body: "Racks, platforms and free weights near you.", image: methodPhoto("1534438327276-14e5300c3a48"), alt: "Rack of dumbbells in a gym" },
+  { title: "CONDITIONING", body: "HIIT, combat and cardio studios. No separate sign-ups.", image: methodPhoto("1598971639058-fab3c3109a00"), alt: "Athlete doing a push-up in a gym" },
+  { title: "RECOVERY", body: "Yoga, mobility and cooldowns to keep you moving.", image: methodPhoto("1544367567-0f2fcb009e0b"), alt: "Person holding a yoga pose at sunset" },
 ];
 const storyChapters = [
   ["PICK", "Choose monthly, quarterly or annual. Activate in minutes."],
@@ -96,7 +96,7 @@ const galleryCols: [string, string][][] = [
   [["1671970922029-0430d2ae122c", "Gym full of equipment"], ["1758875569334-27579a49ed0b", "Push-ups with a partner spotting"], ["1571902943202-507ec2618e8f", "Equipment lined up in a gym"], ["1544033527-b192daee1f5b", "Dumbbells in black and white"]],
   [["1534258936925-c58bed479fcb", "Two people training together"], ["1767404890859-73752f06716c", "Close-up of a 45 lb plate"], ["1570829460005-c840387bb1ca", "Gym interior"], ["1728486145245-d4cb0c9c3470", "Large gym floor with machines"]],
 ];
-// Eight cards for the orbit around "THE BOARD"
+// Eight cards for the orbit around "THE MAP"
 const orbitPhotos = [
   ["1646656130703-8f95eed6a79b", "Gym with a checkered floor"],
   ["1590771998996-8589ec9b5ac6", "Man setting up under a barbell in a rack"],
@@ -315,7 +315,7 @@ export default function Home() {
         <source src="https://assets.mixkit.co/active_storage/video_items/100546/1725385655/100546-video-720.mp4" type="video/mp4" />
       </motion.video>
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(10,11,10,.94)_0%,rgba(10,11,10,.47)_54%,rgba(10,11,10,.2)_100%),linear-gradient(0deg,rgba(10,11,10,.75),transparent_55%)]" />
-      <motion.div className="mt-auto w-full" style={reduce ? undefined : { opacity: heroFade }}><motion.div data-own-motion="" style={reduce ? undefined : { y: titleY, scale: titleScale }} className="hero-title"><motion.h1 initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: settle, delay: 0.15 }} className="t-display text-[7vw] md:text-[7vw]"><span className="block">MAKE MOVE</span><span className="block text-[#b8ee3e] md:ml-[6vw]">BREAK LIMITS</span></motion.h1></motion.div></motion.div>
+      <motion.div className="mt-auto w-full" style={reduce ? undefined : { opacity: heroFade }}><motion.div data-own-motion="" style={reduce ? undefined : { y: titleY, scale: titleScale }} className="hero-title"><motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: settle }} className="t-caps mb-4 font-normal text-[10px] tracking-[.16em] text-white/60 md:text-[11px]">KERALA-WIDE · NO SINGLE-GYM CONTRACT</motion.p><motion.h1 initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: settle, delay: 0.15 }} className="t-display text-[7vw] md:text-[7vw]"><span className="block">ONE PASS</span><span className="block text-[#b8ee3e] md:ml-[6vw]">EVERY GYM</span></motion.h1></motion.div></motion.div>
     </section>
 
     {/* Full-screen glass conveyor; the cards run top-left to bottom-right, so the headline sits in the clear lower-left corner. */}
@@ -332,7 +332,7 @@ export default function Home() {
       <div ref={railRef} className="chapter-rail">{storyChapters.map(([title, description], index) => <article className={`chapter-card chapter-card--${index + 1}`} key={title}><div className="chapter-card__halo" aria-hidden="true"><HaloDrift palette={chapterHalos[index]} motion="aurora" offset={index * 6} exposure={0.72} /></div><div className="chapter-card__body"><p>{description}</p><h3>{title}</h3><button aria-label={`Explore ${title}`}><ArrowUpRight size={22}/></button></div></article>)}</div>
     </section>
 
-    <section ref={workRef} className="relative min-h-[70vh] overflow-hidden px-5 py-24 md:px-10"><motion.div className="absolute overflow-hidden bg-[#101112]" style={reduce ? { inset: 0 } : { top: panelInset, bottom: panelInset, left: panelInset, right: panelInset, borderRadius: panelRadius }}><motion.video ref={workVideoRef} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" style={reduce ? undefined : { scale: workImageScale }}><source src={workVideo} type="video/mp4" /></motion.video><div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,11,10,.82)_0%,rgba(10,11,10,.55)_45%,rgba(10,11,10,.35)_100%),linear-gradient(0deg,rgba(10,11,10,.7),transparent_60%)]" /></motion.div><div className="relative z-10 grid gap-12 text-[#f3f0e8] md:grid-cols-12"><div className="md:col-span-8 md:col-start-5"><p data-own-motion="" className="t-display text-[13vw] md:text-[8vw]"><motion.span className="block t-flat" style={reduce ? undefined : { x: lineLeft }}>THE</motion.span><motion.span className="block" style={reduce ? undefined : { x: lineRight }}>WORK</motion.span><motion.span className="block t-flat text-[#b8ee3e]" style={reduce ? undefined : { x: lineLeft }}>SHOWS</motion.span></p><div className="mt-12"><button className="grid h-14 w-14 place-items-center rounded-full bg-[#b8ee3e] text-[#101112] transition-transform hover:scale-110" aria-label="Play BYCE film"><Play size={17} fill="currentColor"/></button></div></div></div></section>
+    <section ref={workRef} className="relative min-h-[70vh] overflow-hidden px-5 py-24 md:px-10"><motion.div className="absolute overflow-hidden bg-[#101112]" style={reduce ? { inset: 0 } : { top: panelInset, bottom: panelInset, left: panelInset, right: panelInset, borderRadius: panelRadius }}><motion.video ref={workVideoRef} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" style={reduce ? undefined : { scale: workImageScale }}><source src={workVideo} type="video/mp4" /></motion.video><div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,11,10,.82)_0%,rgba(10,11,10,.55)_45%,rgba(10,11,10,.35)_100%),linear-gradient(0deg,rgba(10,11,10,.7),transparent_60%)]" /></motion.div><div className="relative z-10 grid gap-12 text-[#f3f0e8] md:grid-cols-12"><div className="md:col-span-8 md:col-start-5"><p data-own-motion="" className="t-display text-[13vw] md:text-[8vw]"><motion.span className="block t-flat" style={reduce ? undefined : { x: lineLeft }}>THE</motion.span><motion.span className="block" style={reduce ? undefined : { x: lineRight }}>WORK</motion.span><motion.span className="block t-flat text-[#b8ee3e]" style={reduce ? undefined : { x: lineLeft }}>TRAVELS</motion.span></p><p className="mt-6 max-w-md text-base leading-relaxed text-white/60 md:text-lg">New city. Same standard.</p><div className="mt-12"><button className="grid h-14 w-14 place-items-center rounded-full bg-[#b8ee3e] text-[#101112] transition-transform hover:scale-110" aria-label="Play BYCE film"><Play size={17} fill="currentColor"/></button></div></div></div></section>
 
     <section aria-label="Training across the BYCE network" className="bg-[#0b0c0d]">
       <HeroParallax
@@ -384,7 +384,7 @@ export default function Home() {
     </section>
 
     <CinematicOrbitHero images={orbitPhotos}>
-      <h2 className="t-display text-xl font-normal text-[#f3f0e8] md:text-3xl">THE BOARD</h2>
+      <h2 className="t-display text-xl font-normal text-[#f3f0e8] md:text-3xl">THE MAP</h2>
     </CinematicOrbitHero>
 
 
@@ -403,7 +403,7 @@ export default function Home() {
     <motion.div ref={joinRef} style={reduce ? undefined : { scale: joinScale, y: joinY }}><section id="join" className="relative isolate overflow-hidden bg-[#080909] text-[#f3f0e8]">
       {/* Drifting light behind the call to action, darkened toward the type. */}
       <div className="pointer-events-none absolute inset-0 -z-10"><HaloDrift /><div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,9,9,.55),rgba(8,9,9,.15)_60%,transparent)]" /></div>
-      <div className="grid gap-10 px-5 pb-16 pt-24 md:grid-cols-12 md:px-10 md:pb-28 md:pt-36"><div className="md:col-span-9 md:col-start-4"><h2 className="t-display text-[8.2vw] md:text-[6.2vw]"><span className="t-flat">YOUR</span> NEXT<br/>REP <span className="t-flat">STARTS</span><span className="block t-flat text-[#b8ee3e]">HERE</span></h2><div className="mt-12 flex flex-wrap items-center gap-4"><a href="mailto:info@byce.in?subject=Get%20the%20BYCE%20pass" className="t-caps inline-flex items-center gap-4 rounded-full bg-[#b8ee3e] px-7 py-4 text-[12px] text-[#101112]">GET THE BYCE PASS <ArrowUpRight size={17}/></a><a href="mailto:info@byce.in?subject=List%20your%20gym%20on%20BYCE" className="t-caps inline-flex items-center gap-4 rounded-full border border-white/25 px-7 py-4 text-[12px] text-[#f3f0e8]">LIST YOUR GYM <ArrowUpRight size={17}/></a></div></div></div>
+      <div className="grid gap-10 px-5 pb-16 pt-24 md:grid-cols-12 md:px-10 md:pb-28 md:pt-36"><div className="md:col-span-9 md:col-start-4"><p className="t-caps mb-6 font-normal text-[10px] tracking-[.16em] text-white/50 md:text-[11px]">MAKE MOVE. BREAK LIMITS.</p><h2 className="t-display text-[8.2vw] md:text-[6.2vw]"><span className="t-flat">YOUR</span> NEXT<br/>REP <span className="t-flat">STARTS</span><span className="block t-flat text-[#b8ee3e]">HERE</span></h2><div className="mt-12 flex flex-wrap items-center gap-4"><a href="mailto:info@byce.in?subject=Get%20the%20BYCE%20pass" className="t-caps inline-flex items-center gap-4 rounded-full bg-[#b8ee3e] px-7 py-4 text-[12px] text-[#101112]">GET THE BYCE PASS <ArrowUpRight size={17}/></a><a href="mailto:info@byce.in?subject=List%20your%20gym%20on%20BYCE" className="t-caps inline-flex items-center gap-4 rounded-full border border-white/25 px-7 py-4 text-[12px] text-[#f3f0e8]">LIST YOUR GYM <ArrowUpRight size={17}/></a></div></div></div>
       {/* Footer sits inside the panel so the light runs to the bottom edge of the page. */}
       <footer className="px-5 pb-12 pt-8 md:px-10 md:pb-16">
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
@@ -429,8 +429,6 @@ export default function Home() {
           <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
             <a href="/terms" className="t-caps font-normal tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">TERMS &amp; CONDITIONS</a>
             <a href="/privacy" className="t-caps font-normal tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">PRIVACY POLICY</a>
-            <a href="/terms#refunds" className="t-caps font-normal tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">REFUNDS</a>
-            <a href="/terms#fair-use" className="t-caps font-normal tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">FAIR USE</a>
             <a href="/contact" className="t-caps font-normal tracking-[.14em] text-white/40 transition-colors hover:text-[#b8ee3e]">CONTACT</a>
           </nav>
         </div>
