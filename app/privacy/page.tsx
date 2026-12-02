@@ -9,12 +9,12 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <LegalShell
-      index="LEGAL / 02"
+      index="LEGAL"
       title={<>PRIVACY <span className="t-flat">POLICY</span></>}
       summary="How BYCE collects, uses and protects personal data when you use the app, the website or a partner gym."
       updated="30 November 2026"
     >
-      <LegalSection number="01" title="WHO WE ARE">
+      <LegalSection title="WHO WE ARE">
         <p>
           BYCE Technologies LLP, 2/1149/I 100, Hilite Business Park, Olavanna, Kozhikode, Kerala, India, is the data
           fiduciary for personal data processed through the BYCE app and website under India’s Digital Personal Data
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection number="02" title="WHAT WE COLLECT">
+      <LegalSection title="WHAT WE COLLECT">
         <ul className="list-disc space-y-2 pl-5 marker:text-[#b8ee3e]">
           <li>Account details: name, email address, phone number and profile photo if you add one.</li>
           <li>
@@ -43,7 +43,7 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection number="03" title="HOW WE USE IT">
+      <LegalSection title="HOW WE USE IT">
         <ul className="list-disc space-y-2 pl-5 marker:text-[#b8ee3e]">
           <li>Create and secure your account, and activate your pass.</li>
           <li>Process payments, cancellations and refunds.</li>
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection number="04" title="WHO WE SHARE IT WITH">
+      <LegalSection title="WHO WE SHARE IT WITH">
         <ul className="list-disc space-y-2 pl-5 marker:text-[#b8ee3e]">
           <li>
             Partner gyms: the name, photo and check-in details needed to verify your entry and settle the visit.
@@ -74,14 +74,14 @@ export default function PrivacyPage() {
         <p>We do not sell your personal data.</p>
       </LegalSection>
 
-      <LegalSection number="05" title="COOKIES AND WEBSITE DATA">
+      <LegalSection title="COOKIES AND WEBSITE DATA">
         <p>
           The website uses essential storage needed to function. We do not use advertising cookies. If we add
           analytics, we will update this policy and, where required, ask for consent.
         </p>
       </LegalSection>
 
-      <LegalSection number="06" title="HOW LONG WE KEEP IT">
+      <LegalSection title="HOW LONG WE KEEP IT">
         <p>
           We keep account data while your account is active and for as long as needed to provide the service. After
           closure, we retain what is required for tax, accounting, fraud prevention and legal claims, then delete or
@@ -93,14 +93,14 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection number="07" title="SECURITY">
+      <LegalSection title="SECURITY">
         <p>
           We use reasonable technical and organisational safeguards, including encryption in transit, access controls
           and monitoring. No system is completely secure. If you suspect misuse of your account, tell us promptly.
         </p>
       </LegalSection>
 
-      <LegalSection number="08" title="YOUR RIGHTS">
+      <LegalSection title="YOUR RIGHTS">
         <p>
           Subject to applicable law, you can ask for a summary of your data, correct inaccurate data, request erasure,
           withdraw consent and nominate a person to exercise your rights.
@@ -112,7 +112,7 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection number="09" title="CHILDREN">
+      <LegalSection title="CHILDREN">
         <p>
           The service is intended for adults. If you are under 18, use it only with a parent or guardian’s consent
           and under the partner gym’s age rules. If we learn that we collected a child’s data without consent, we
@@ -120,7 +120,7 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection number="10" title="CHANGES AND CONTACT">
+      <LegalSection title="CHANGES AND CONTACT">
         <p>
           We may update this policy. The latest date is shown above. For questions or grievances, contact the
           Grievance Officer at <a href="mailto:info@byce.in?subject=Privacy%20grievance" className="text-[#b8ee3e] underline underline-offset-4">info@byce.in</a>.
