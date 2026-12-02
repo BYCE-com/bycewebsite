@@ -28,7 +28,7 @@ export default function ContactPage() {
           </p>
           <a
             href="mailto:info@byce.in?subject=BYCE%20member%20support"
-            className="t-caps mt-8 inline-flex items-center gap-2 border-b border-white pb-1 text-white"
+            className="t-caps mt-8 inline-flex items-center gap-2 text-white"
           >
             EMAIL SUPPORT ↗
           </a>
@@ -40,7 +40,7 @@ export default function ContactPage() {
           </p>
           <a
             href="mailto:info@byce.in?subject=List%20your%20gym%20on%20BYCE"
-            className="t-caps mt-8 inline-flex items-center gap-2 border-b border-white pb-1 text-white"
+            className="t-caps mt-8 inline-flex items-center gap-2 text-white"
           >
             PARTNER WITH US ↗
           </a>
