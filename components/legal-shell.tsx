@@ -7,13 +7,11 @@ const LEGAL_LINKS = [
 ] as const;
 
 export function LegalShell({
-  index,
   title,
   summary,
   updated,
   children,
 }: {
-  index: string;
   title: ReactNode;
   summary?: string;
   updated?: string;
@@ -31,8 +29,7 @@ export function LegalShell({
       </header>
 
       <article className="px-5 pb-20 pt-14 md:px-10 md:pt-20">
-        <p className="t-caps tracking-[.2em] text-white">[ {index} ]</p>
-        <h1 className="t-display mt-5 max-w-6xl text-[6.5vw] leading-[.92] md:text-[2.8vw]">{title}</h1>
+        <h1 className="t-display max-w-6xl text-[6.5vw] leading-[.92] md:text-[2.8vw]">{title}</h1>
         {summary ? (
           <p className="mt-8 max-w-xl text-sm leading-relaxed text-white/60 md:text-base">{summary}</p>
         ) : null}

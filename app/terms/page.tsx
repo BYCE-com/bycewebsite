@@ -9,7 +9,6 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <LegalShell
-      index="LEGAL"
       title={<>TERMS <span className="t-flat">&amp; CONDITIONS</span></>}
       summary="These terms apply to your BYCE membership, the app and every partner gym or studio you access with your pass."
       updated="30 November 2026"
