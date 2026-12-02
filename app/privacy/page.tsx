@@ -9,7 +9,6 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <LegalShell
-      index="LEGAL"
       title={<>PRIVACY <span className="t-flat">POLICY</span></>}
       summary="How BYCE collects, uses and protects personal data when you use the app, the website or a partner gym."
       updated="30 November 2026"

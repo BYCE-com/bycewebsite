@@ -9,7 +9,6 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <LegalShell
-      index="SUPPORT"
       title="CONTACT"
     >
       <div className="grid gap-px bg-white/15 md:grid-cols-2">
