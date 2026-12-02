@@ -31,7 +31,7 @@ export function LegalShell({
       </header>
 
       <article className="px-5 pb-20 pt-14 md:px-10 md:pt-20">
-        <p className="t-caps tracking-[.2em] text-[#b8ee3e]">[ {index} ]</p>
+        <p className="t-caps tracking-[.2em] text-white">[ {index} ]</p>
         <h1 className="t-display mt-5 max-w-6xl text-[6.5vw] leading-[.92] md:text-[2.8vw]">{title}</h1>
         <p className="mt-8 max-w-xl text-sm leading-relaxed text-white/60 md:text-base">{summary}</p>
         {updated ? (
@@ -71,20 +71,16 @@ function LegalLinks() {
 
 export function LegalSection({
   id,
-  number,
   title,
   children,
 }: {
   id?: string;
-  number: string;
   title: string;
   children: ReactNode;
 }) {
   return (
     <section id={id} className="border-t border-white/15 py-8 first:border-t-0 first:pt-0">
-      <h2 className="t-caps tracking-[.16em] text-[#b8ee3e]">
-        {number} / {title}
-      </h2>
+      <h2 className="t-caps tracking-[.16em] text-white">{title}</h2>
       <div className="mt-4 space-y-4 text-[15px] leading-[1.75] text-white/65">{children}</div>
     </section>
   );

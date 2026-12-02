@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <LegalShell
-      index="SUPPORT / 01"
+      index="SUPPORT"
       title="CONTACT"
       summary="Questions about the pass, a booking or listing your gym? One inbox reaches the team."
     >
@@ -47,7 +47,7 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <LegalSection number="01" title="REGISTERED OFFICE">
+      <LegalSection title="REGISTERED OFFICE">
         <address className="not-italic">
           BYCE Technologies LLP
           <br />
@@ -57,7 +57,7 @@ export default function ContactPage() {
         </address>
       </LegalSection>
 
-      <LegalSection number="02" title="PRIVACY REQUESTS">
+      <LegalSection title="PRIVACY REQUESTS">
         <p>
           To access, correct or delete your data, email{" "}
           <a
