@@ -32,7 +32,7 @@ export function LegalShell({
 
       <article className="px-5 pb-20 pt-14 md:px-10 md:pt-20">
         <p className="t-caps tracking-[.2em] text-[#b8ee3e]">[ {index} ]</p>
-        <h1 className="t-display mt-5 max-w-6xl text-[10vw] leading-[.85] md:text-[5.8vw]">{title}</h1>
+        <h1 className="t-display mt-5 max-w-6xl text-[9vw] leading-[.88] md:text-[4.4vw]">{title}</h1>
         <p className="mt-8 max-w-xl text-sm leading-relaxed text-white/60 md:text-base">{summary}</p>
         {updated ? (
           <p className="t-caps mt-8 tracking-[.14em] text-white/35">LAST UPDATED / {updated}</p>
